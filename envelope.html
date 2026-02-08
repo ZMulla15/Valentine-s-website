@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Letter</title>
+    <link rel="stylesheet" href="css/envelope.css" />
+  </head>
+  <body>
+    <div class="scene">
+      <p class="instr">Click the envelope to open</p>
+      <div class="envelope" id="envelope" role="button" tabindex="0">
+        <div class="envelope-back"></div>
+        <div class="envelope-flap">
+        </div>
+        <div class="letter">
+          <div class="letter-inner">
+            <h1>To my beautiful girl</h1>
+            <p>This year will be our first Valentine's Day together! I honestly cannot wait for Friday to come around.
+                I remember sometime last year when i saw videos of people doing this for their partners and instantly I wanted to do it.
+                I wasn't sure if I sent you the idea and maybe I did knowing me. But i'm so glad i've done it. I'm honestly so happy
+                with the way it's turned out and i hope you have loved it as much as i have enjoyed making it for you. It might be tacky i'm not sure
+                but one thing for sure is I honestly don't care. I just know whatever I do it will bring that gorgeous smile to your beautiful face.
+                These past few months haven't been the easiest for you with managing work, uni and home. Obviously it's become a little more stressful, 
+                but it's okay. I've always said i'll be there to support you through everything and I mean it. I'll forever stick to my word, 
+                and I hope you know that. You mean so much to me in every possible way and every day i'm forever thankful to have you. 
+                I will forever be grateful for you and I can't wait to make more memories with you. I already know there may be a few tears from this so I'll try not
+                to make it too soppy but I just want you to know how much I love you and how much you mean to me. Once again, I hope you enjoyed this project and I can't wait
+                to think of more way to surprise you and make you smile. Let's have the best first Valentine's day together. I love you so much my beautiful girl, 
+                I would be nowhere without you and I can't wait to see what the future holds for us. Happy Valentine's Day, my love!
+            </p>
+            <p class="signature">— Love, Zaid</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="button" onclick="location.href='activities.html'">Continue</button>
+      </div>
+    </div>
+
+    <script>
+      const envelopeEl = document.getElementById('envelope');
+      function openEnvelope() {
+        if (!envelopeEl.classList.contains('open')) {
+          envelopeEl.classList.add('open');
+          // hide instruction after opening
+          const instr = document.querySelector('.instr');
+          if (instr) instr.style.display = 'none';
+        }
+      }
+      envelopeEl.addEventListener('click', openEnvelope);
+      envelopeEl.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') openEnvelope(); });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Food Selection</title>
+    <link rel="stylesheet" href="css/food.css" />
+  </head>
+  <body>
+    <div id="foodquestion">
+      <b>What food would you like to eat?</b>
+    </div>
+
+    <div class="food-selection">
+      <div class="food-item">
+        <img src="food/SmP.jpeg" alt="Smoke & Pepper" />
+        <label
+          ><input
+            type="checkbox"
+            name="food"
+            value="Smoke & Pepper"
+          />
+          burgers</label
+        >
+      </div>
+      <div class="food-item">
+        <img src="food/Pizza.jpeg" alt="Rudy's Pizza" />
+        <label
+          ><input type="checkbox" name="food" value="Rudy's Pizza" /> Rudy's Pizza</label
+        >
+      </div>
+      <div class="food-item">
+        <img src="food/AT.jpg" alt="Afternoon Tea" />
+        <label
+          ><input type="checkbox" name="food" value="Afternoon Tea" /> Afternoon Tea
+          food</label
+        >
+      </div>
+      <div class="food-item">
+        <img src="food/S&P.jpeg" alt="Salt & Pepper" />
+        <label><input type="checkbox" name="food" value="Salt & Pepper" /> Salt & Pepper</label>
+      </div>
+        <div class="food-item">
+        <img src="food/Evelyns.jpeg" alt="Evelyns" />
+        <label><input type="checkbox" name="food" value="Evelyns" /> Evelyn's</label>
+      </div>
+    </div>
+    
+    <div style="margin-top: 30px; text-align: center;">
+      <div style="display: flex; align-items: center; justify-content: center; gap: 10px;">
+        <input type="checkbox" id="foodOtherCheck" name="foodOther" />
+        <label for="foodOtherCheck" style="font-weight: bold; margin: 0;">Other suggestions</label>
+      </div>
+      <input type="text" id="foodOther" placeholder="Any other food options?" style="padding: 10px; width: 80%; max-width: 300px; border: 2px solid #ccc; border-radius: 5px; margin-top: 10px;">
+    </div>
+    <div style="margin-top: 20px; text-align: center;">
+      <div style="display: flex; align-items: center; justify-content: center; gap: 10px;">
+        <input type="checkbox" id="foodNotFussed" name="foodNotFussed" />
+        <label for="foodNotFussed" style="font-weight: bold; margin: 0;">I'm not fussed</label>
+      </div>
+
+    <button class="button" onclick="saveFood()">
+      Continue 
+    </button>
+    
+    <script>
+      function saveFood() {
+        const checkboxes = document.querySelectorAll('input[name="food"]:checked');
+        const otherCheck = document.getElementById('foodOtherCheck').checked;
+        const notFussed = document.getElementById('foodNotFussed').checked;
+        const otherFood = document.getElementById('foodOther').value;
+        
+        if (checkboxes.length === 0 && !otherCheck && !notFussed) {
+          alert('Please select at least one food option, check "Other suggestions", or select "I\'m not fussed"');
+          return;
+        }
+        
+        if (otherCheck && !otherFood.trim()) {
+          alert('Please enter a suggestion if you check "Other suggestions"');
+          return;
+        }
+        
+        let selectedFoods = Array.from(checkboxes).map(cb => cb.value);
+        if (notFussed) {
+          // if user is not fussed, record that explicitly
+          selectedFoods = ["I'm not fussed"];
+        }
+        localStorage.setItem('valentinesFood', JSON.stringify(selectedFoods));
+        if (otherCheck && otherFood.trim()) {
+          localStorage.setItem('valentinesFoodOther', otherFood);
+          // mark that "Other" was used during this session
+          sessionStorage.setItem('valentinesFoodOtherUsed', '1');
+        }
+        window.location.href = 'dessert.html';
+      }
+    </script>
+  </body>
+</html>

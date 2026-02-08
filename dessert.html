@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dessert</title>
+    <link rel="stylesheet" href="css/dessert.css" />
+  </head>
+  <body>
+    <div id="dessertquestion">What we feeling?</div>
+
+    <div class="dessert-selection">
+      <div class="dessert-item">
+        <img src="food/Ice cream.jpeg" alt="Ice Cream" />
+        <label
+          ><input type="checkbox" name="dessert" value="Ice Cream" /> Ice Cream</label
+        >
+      </div>
+      <div class="dessert-item">
+        <img src="food/churro.jpeg" alt="churro" />
+        <label
+          ><input type="checkbox" name="dessert" value="churro" /> Churro</label
+        >
+      </div>
+      <div class="dessert-item">
+        <img src="food/Choc Cake.jpeg" alt="Chocolate Cake" />
+        <label><input type="checkbox" name="dessert" value="Chocolate Cake" /> Chocolate Cake</label>
+      </div>
+      <div class="dessert-item">
+        <img src="food/Milkshake.jpeg" alt="Milkshake" />
+        <label
+          ><input type="checkbox" name="dessert" value="Milkshake" /> Milkshake</label
+        >
+      </div>
+      <div class="dessert-item">
+        <img src="food/Cookie dough.jpeg" alt="Cookie Dough" />
+        <label
+          ><input type="checkbox" name="dessert" value="Cookie Dough" /> Cookie Dough</label
+        >
+      </div>
+    </div>
+    
+    <div style="margin-top: 30px; text-align: center;">
+      <div style="display: flex; align-items: center; justify-content: center; gap: 10px;">
+        <input type="checkbox" id="dessertOtherCheck" name="dessertOther" />
+        <label for="dessertOtherCheck" style="font-weight: bold; margin: 0;">Other suggestions</label>
+      </div>
+      <input type="text" id="dessertOther" placeholder="Any other dessert options?" style="padding: 10px; width: 80%; max-width: 300px; border: 2px solid #ccc; border-radius: 5px; margin-top: 10px;">
+    </div>
+    
+    <button class="button" onclick="saveDessert()">
+      Continue
+    </button>
+    
+    <script>
+      function saveDessert() {
+        const checkboxes = document.querySelectorAll('input[name="dessert"]:checked');
+        const otherCheck = document.getElementById('dessertOtherCheck').checked;
+        const otherDessert = document.getElementById('dessertOther').value;
+        
+        if (checkboxes.length === 0 && !otherCheck) {
+          alert('Please select at least one dessert option or check "Other suggestions"');
+          return;
+        }
+        
+        if (otherCheck && !otherDessert.trim()) {
+          alert('Please enter a suggestion if you check "Other suggestions"');
+          return;
+        }
+        
+        const selectedDesserts = Array.from(checkboxes).map(cb => cb.value);
+        localStorage.setItem('valentinesDessert', JSON.stringify(selectedDesserts));
+        if (otherCheck && otherDessert.trim()) {
+          localStorage.setItem('valentinesDessertOther', otherDessert);
+          // mark that "Other" was used during this session
+          sessionStorage.setItem('valentinesDessertOtherUsed', '1');
+        }
+        window.location.href = 'envelope.html';
+      }
+    </script>
+  </body>
+</html>

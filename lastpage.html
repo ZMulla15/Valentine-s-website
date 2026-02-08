@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="css/flower.css" />
+    <style>
+      #answers-section {
+        margin-top: 30px;
+        text-align: center;
+        z-index: 100;
+        position: relative;
+      }
+
+      #answers-section .button {
+        background: linear-gradient(135deg, #ff6b9d, #c91f4c);
+        color: white;
+        padding: 12px 30px;
+        font-size: 16px;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+        transition: transform 0.3s, box-shadow 0.3s;
+        box-shadow: 0 4px 15px rgba(201, 31, 76, 0.4);
+      }
+
+      #answers-section .button:hover {
+        transform: scale(1.05);
+        box-shadow: 0 6px 20px rgba(201, 31, 76, 0.6);
+      }
+
+      #answers-section .button:active {
+        transform: scale(0.98);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="thankyou"><b>Thank you for being my amazing wife!</b></div>
+    <div class="flower">
+      <div class="f-wrapper">
+        <div class="flower__line"></div>
+        <div class="f">
+          <div class="flower__leaf flower__leaf--1"></div>
+          <div class="flower__leaf flower__leaf--2"></div>
+          <div class="flower__leaf flower__leaf--3"></div>
+          <div class="flower__leaf flower__leaf--4"></div>
+          <div class="flower__leaf flower__leaf--5"></div>
+          <div class="flower__leaf flower__leaf--6"></div>
+          <div class="flower__leaf flower__leaf--7"></div>
+          <div
+            class="flower__leaf flower__leaf--8 flower__fall-down--yellow"
+          ></div>
+        </div>
+      </div>
+
+      <div class="f-wrapper f-wrapper--2">
+        <div class="flower__line"></div>
+        <div class="f">
+          <div class="flower__leaf flower__leaf--1"></div>
+          <div class="flower__leaf flower__leaf--2"></div>
+          <div class="flower__leaf flower__leaf--3"></div>
+          <div class="flower__leaf flower__leaf--4"></div>
+          <div class="flower__leaf flower__leaf--5"></div>
+          <div class="flower__leaf flower__leaf--6"></div>
+          <div class="flower__leaf flower__leaf--7"></div>
+          <div
+            class="flower__leaf flower__leaf--8 flower__fall-down--pink"
+          ></div>
+        </div>
+      </div>
+
+      <div class="f-wrapper f-wrapper--3">
+        <div class="flower__line"></div>
+        <div class="f">
+          <div class="flower__leaf flower__leaf--1"></div>
+          <div class="flower__leaf flower__leaf--2"></div>
+          <div class="flower__leaf flower__leaf--3"></div>
+          <div class="flower__leaf flower__leaf--4"></div>
+          <div class="flower__leaf flower__leaf--5"></div>
+          <div class="flower__leaf flower__leaf--6"></div>
+          <div class="flower__leaf flower__leaf--7"></div>
+          <div
+            class="flower__leaf flower__leaf--8 flower__fall-down--purple"
+          ></div>
+        </div>
+      </div>
+      <div class="flower__glass"></div>
+    </div>
+
+    <div id="answers-section">
+      <button class="button" onclick="downloadAnswers()">Download Your Answers</button>
+    </div>
+
+    <script>
+      function downloadAnswers() {
+        const date = localStorage.getItem('valentinesDate') || 'Not selected';
+        const food = JSON.parse(localStorage.getItem('valentinesFood')) || [];
+        const foodOther = localStorage.getItem('valentinesFoodOther') || '';
+        const dessert = JSON.parse(localStorage.getItem('valentinesDessert')) || [];
+        const dessertOther = localStorage.getItem('valentinesDessertOther') || '';
+        const activities = JSON.parse(localStorage.getItem('valentinesActivities')) || [];
+
+        // Create the text content
+        const foodSection = food.length > 0 ? food.join('\n') : 'Not selected';
+          const foodOtherUsed = sessionStorage.getItem('valentinesFoodOtherUsed');
+          const foodOtherSection = (foodOtherUsed && foodOther) ? `\nOther: ${foodOther}` : '';
+        const dessertSection = dessert.length > 0 ? dessert.join('\n') : 'Not selected';
+          const dessertOtherUsed = sessionStorage.getItem('valentinesDessertOtherUsed');
+          const dessertOtherSection = (dessertOtherUsed && dessertOther) ? `\nOther: ${dessertOther}` : '';
+        
+        const content = `VALENTINE'S DAY ANSWERS
+====================
+
+Date: ${date}
+
+Food: 
+${foodSection}${foodOtherSection}
+
+Dessert: 
+${dessertSection}${dessertOtherSection}
+
+Activities: 
+${activities.length > 0 ? activities.join('\n') : 'Not selected'}
+`;
+
+        // Download the file
+        const blob = new Blob([content], { type: 'text/plain' });
+        const url = window.URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'valentines_answer.txt';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        window.URL.revokeObjectURL(url);
+
+        // Send email via Formspree
+        sendEmail(date, food, dessert, activities);
+      }
+
+      function sendEmail(date, food, dessert, activities) {
+        const foodOther = localStorage.getItem('valentinesFoodOther') || '';
+        const dessertOther = localStorage.getItem('valentinesDessertOther') || '';
+        
+        const formData = new FormData();
+        formData.append('email', 'mullazaid13@gmail.com');
+        formData.append('date', date);
+        formData.append('food', food.length > 0 ? food.join(', ') : 'Not selected');
+          if (sessionStorage.getItem('valentinesFoodOtherUsed') && foodOther) {
+            formData.append('foodOther', foodOther);
+          }
+        formData.append('dessert', dessert.length > 0 ? dessert.join(', ') : 'Not selected');
+          if (sessionStorage.getItem('valentinesDessertOtherUsed') && dessertOther) {
+            formData.append('dessertOther', dessertOther);
+          }
+        formData.append('activities', activities.length > 0 ? activities.join(', ') : 'Not selected');
+
+        fetch('https://formspree.io/f/xreagwld', {
+          method: 'POST',
+          body: formData,
+          headers: {
+            'Accept': 'application/json'
+          }
+        })
+          .then(response => response.json())
+          .then(data => {
+            if (data.ok) {
+              alert('Answers downloaded and email sent successfully!');
+              clearStoredAnswers();
+            } else {
+              alert('Answers downloaded! (Email may require configuration)');
+            }
+          })
+          .catch(error => {
+            console.error('Error:', error);
+            alert('Answers downloaded! (Email backup: check your browser console)');
+          });
+      }
+
+        function clearStoredAnswers() {
+          try {
+            localStorage.removeItem('valentinesDate');
+            localStorage.removeItem('valentinesFood');
+            localStorage.removeItem('valentinesFoodOther');
+            localStorage.removeItem('valentinesDessert');
+            localStorage.removeItem('valentinesDessertOther');
+            localStorage.removeItem('valentinesActivities');
+
+            sessionStorage.removeItem('valentinesFoodOtherUsed');
+            sessionStorage.removeItem('valentinesDessertOtherUsed');
+            sessionStorage.removeItem('valentinesEmailSent');
+          } catch (e) {
+            console.error('clearStoredAnswers error', e);
+          }
+        }
+
+        // Automatically send email when this page loads (once per session)
+        function autoSendIfNeeded() {
+          try {
+            // don't auto-send more than once per browser session
+            if (sessionStorage.getItem('valentinesEmailSent')) return;
+
+            const date = localStorage.getItem('valentinesDate');
+            const food = JSON.parse(localStorage.getItem('valentinesFood') || '[]');
+            const dessert = JSON.parse(localStorage.getItem('valentinesDessert') || '[]');
+            const activities = JSON.parse(localStorage.getItem('valentinesActivities') || '[]');
+            const foodOther = localStorage.getItem('valentinesFoodOther') || '';
+            const dessertOther = localStorage.getItem('valentinesDessertOther') || '';
+
+            // Only auto-send if there's at least some data
+            const hasAny = date || food.length > 0 || dessert.length > 0 || activities.length > 0 || foodOther || dessertOther;
+            if (!hasAny) return;
+
+            // call the same sendEmail helper used by the button
+            sendEmail(date || 'Not selected', food, dessert, activities);
+            sessionStorage.setItem('valentinesEmailSent', '1');
+          } catch (e) {
+            console.error('autoSendIfNeeded error', e);
+          }
+        }
+
+        // run on DOM ready
+        document.addEventListener('DOMContentLoaded', autoSendIfNeeded);
+    </script>
+  </body>
+</html>

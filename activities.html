@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Activities</title>
+    <link rel="stylesheet" href="css/activities.css" />
+  </head>
+  <body>
+    <div id="activityquestion"><b>What are we doing after?</b></div>
+    <div class="activities-selection">
+      <div class="activity-item">
+        <img src="activities/aquarium.jpeg" alt="aquarium" />
+        <label
+          ><input
+            type="checkbox"
+            name="activities"
+            value="aquarium"
+          />aquarium</label
+        >
+      </div>
+      <div class="activity-item">
+        <img src="activities/NQ.png" alt="arcade" />
+        <label
+          ><input
+            type="checkbox"
+            name="activities"
+            value="arcade"
+          />arcade</label
+        >
+      </div>
+      <div class="activity-item">
+        <img src="activities/cinema.jpeg" alt="cinema" />
+        <label
+          ><input
+            type="checkbox"
+            name="activities"
+            value="cinema"
+          />cinema</label
+        >
+      </div>
+      <div class="activity-item">
+        <img src="activities/Pottery.jpg" alt="Pottery Painting" />
+        <label
+          ><input
+            type="checkbox"
+            name="activities"
+            value="Pottery Painting"
+          />Pottery Painting</label
+        >
+      </div>
+      <div class="activity-item">
+        <img src="activities/Museum.jpeg" alt="Museum" />
+        <label
+          ><input
+            type="checkbox"
+            name="activities"
+            value="Museum"
+          />exhibition</label
+        >
+      </div>
+      <div class="activity-item">
+        <img src="activities/park.jpeg" alt="park.jpeg" />
+        <label
+          ><input
+            type="checkbox"
+            name="activities"
+            value="park.jpeg"
+          />park</label
+        >
+      </div>
+    </div>
+    <button class="button" onclick="saveActivities()">
+      Last page
+    </button>
+    
+    <script>
+      function saveActivities() {
+        const checkboxes = document.querySelectorAll('input[name="activities"]:checked');
+        if (checkboxes.length === 0) {
+          alert('Please select at least one activity');
+          return;
+        }
+        const selectedActivities = Array.from(checkboxes).map(cb => cb.value);
+        localStorage.setItem('valentinesActivities', JSON.stringify(selectedActivities));
+        window.location.href = 'lastpage.html';
+      }
+    </script>
+  </body>
+</html>
